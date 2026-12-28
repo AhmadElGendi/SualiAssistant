@@ -1,0 +1,402 @@
+{
+  "exam": {
+    "code": "EX200",
+    "title": "Red Hat Certified System Administrator (RHCSA) - RHEL 10",
+    "version": "2026.1",
+    "totalQuestions": 30,
+    "passingScorePercent": 70,
+    "notes": "RHCSA is 100% hands-on on live systems; these questions test exact commands, syntax, and persistence concepts."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "domain": "Understand and use essential tools",
+      "question": "Which command finds all lines in /etc/services that start with 'ssh' (case-insensitive) and redirects both stdout and stderr to /tmp/ssh_lines.txt?",
+      "options": [
+        "grep -i '^ssh' /etc/services > /tmp/ssh_lines.txt 2>&1",
+        "grep -v '^ssh' /etc/services > /tmp/ssh_lines.txt 2>&1",
+        "grep -i 'ssh$' /etc/services &> /tmp/ssh_lines.txt",
+        "grep -c '^ssh' /etc/services 2> /tmp/ssh_lines.txt"
+      ],
+      "answer": 0,
+      "explanation": "-i enables case-insensitive matching, ^ anchors to the start of the line, and '> file 2>&1' redirects both stdout and stderr to the same file."
+    },
+    {
+      "id": 2,
+      "domain": "Understand and use essential tools",
+      "question": "Which tar command creates a bzip2-compressed archive of /etc named /root/etc_backup.tar.bz2?",
+      "options": [
+        "tar -czf /root/etc_backup.tar.bz2 /etc",
+        "tar -cjf /root/etc_backup.tar.bz2 /etc",
+        "tar -cJf /root/etc_backup.tar.bz2 /etc",
+        "tar -xjf /root/etc_backup.tar.bz2 /etc"
+      ],
+      "answer": 1,
+      "explanation": "-c creates an archive, -j selects bzip2 compression, and -f specifies the output filename."
+    },
+    {
+      "id": 3,
+      "domain": "Understand and use essential tools",
+      "question": "You want a directory /shared/team so that new files created inside it automatically inherit the directory's group ownership. Which command applies this?",
+      "options": [
+        "chmod 1770 /shared/team",
+        "chmod 2770 /shared/team",
+        "chmod 4770 /shared/team",
+        "chown :team /shared/team"
+      ],
+      "answer": 1,
+      "explanation": "The setgid bit (2) on a directory ensures newly created files inherit the directory's group ownership rather than the user's primary group."
+    },
+    {
+      "id": 4,
+      "domain": "Understand and use essential tools",
+      "question": "What happens if you delete the original file after creating a hard link to it?",
+      "options": [
+        "The hard link becomes broken immediately.",
+        "The hard link still works because it points directly to the same inode.",
+        "The hard link is converted into a symbolic link.",
+        "Both the original file and the hard link are removed."
+      ],
+      "answer": 1,
+      "explanation": "A hard link shares the same inode and data blocks; data is only freed when the link count drops to zero and no process holds it open."
+    },
+    {
+      "id": 5,
+      "domain": "Manage software",
+      "question": "Which command installs an RPM package from a local file while automatically resolving dependencies from configured repositories?",
+      "options": [
+        "rpm -ivh package.rpm",
+        "dnf install ./package.rpm",
+        "dnf download ./package.rpm",
+        "flatpak install ./package.rpm"
+      ],
+      "answer": 1,
+      "explanation": "dnf install ./package.rpm resolves and installs required dependencies from enabled repositories, unlike rpm -ivh."
+    },
+    {
+      "id": 6,
+      "domain": "Manage software",
+      "question": "Where are custom YUM/DNF repository configuration files placed on RHEL?",
+      "options": [
+        "/etc/dnf/repos/",
+        "/etc/yum.repos.d/",
+        "/var/cache/dnf/repos.d/",
+        "/usr/share/repos/"
+      ],
+      "answer": 1,
+      "explanation": "Repository definitions with a .repo extension are stored in /etc/yum.repos.d/."
+    },
+    {
+      "id": 7,
+      "domain": "Manage software",
+      "question": "Which command adds a Flatpak remote repository named 'flathub' if it does not already exist?",
+      "options": [
+        "flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
+        "flatpak repo-add flathub https://dl.flathub.org/repo/flathub.flatpakrepo",
+        "dnf config-manager --add-repo flathub",
+        "flatpak install --remote flathub"
+      ],
+      "answer": 0,
+      "explanation": "flatpak remote-add --if-not-exists <name> <url> configures a Flatpak repository cleanly and idempotently."
+    },
+    {
+      "id": 8,
+      "domain": "Create simple shell scripts",
+      "question": "In a Bash script, which variable holds the total number of positional arguments passed to the script?",
+      "options": [
+        "$@",
+        "$#",
+        "$?",
+        "$0"
+      ],
+      "answer": 1,
+      "explanation": "$# expands to the count of positional parameters, whereas $? is the last command's exit status and $0 is the script name."
+    },
+    {
+      "id": 9,
+      "domain": "Create simple shell scripts",
+      "question": "Which test condition properly checks whether the path stored in $1 is a regular file and exists?",
+      "options": [
+        "[ -d \"$1\" ]",
+        "[ -f \"$1\" ]",
+        "[ -x \"$1\" ]",
+        "[ -z \"$1\" ]"
+      ],
+      "answer": 1,
+      "explanation": "-f returns true if the file exists and is a regular file. -d tests for directories, -x for executable permission, and -z for an empty string."
+    },
+    {
+      "id": 10,
+      "domain": "Create simple shell scripts",
+      "question": "Which loop correctly iterates through every command-line argument passed to a script while preserving spaces inside quoted arguments?",
+      "options": [
+        "for arg in $*; do echo \"$arg\"; done",
+        "for arg in \"$@\"; do echo \"$arg\"; done",
+        "for arg in $#; do echo \"$arg\"; done",
+        "for arg in $?; do echo \"$arg\"; done"
+      ],
+      "answer": 1,
+      "explanation": "Quoting \"$@\" preserves each positional parameter as a separate word even if it contains whitespace."
+    },
+    {
+      "id": 11,
+      "domain": "Operate running systems",
+      "question": "When resetting a forgotten root password via the bootloader (GRUB), which file must be created in /sysroot before exiting and rebooting so SELinux relabels the filesystem?",
+      "options": [
+        "/.selinux_reset",
+        "/.autorelabel",
+        "/etc/selinux/relabel",
+        "/var/lib/selinux/fix"
+      ],
+      "answer": 1,
+      "explanation": "Running 'touch /.autorelabel' inside the chroot ensures SELinux restores the correct context on /etc/shadow at the next boot."
+    },
+    {
+      "id": 12,
+      "domain": "Operate running systems",
+      "question": "Which command sets a persistent system tuning profile named 'throughput-performance'?",
+      "options": [
+        "tuned-adm profile throughput-performance",
+        "sysctl -w profile=throughput-performance",
+        "systemctl enable throughput-performance",
+        "tuned-adm active throughput-performance"
+      ],
+      "answer": 0,
+      "explanation": "tuned-adm profile <name> activates and persists the selected tuned profile across reboots."
+    },
+    {
+      "id": 13,
+      "domain": "Operate running systems",
+      "question": "How do you make systemd-journald logs persist across reboots?",
+      "options": [
+        "Set Storage=persistent in /etc/systemd/journald.conf (or create /var/log/journal) and restart systemd-journald",
+        "Run journalctl --save-permanent",
+        "Enable rsyslog-persist.service",
+        "Add journal=keep to /etc/fstab"
+      ],
+      "answer": 0,
+      "explanation": "Setting Storage=persistent in /etc/systemd/journald.conf and ensuring /var/log/journal exists (then restarting systemd-journald) preserves journals across reboots."
+    },
+    {
+      "id": 14,
+      "domain": "Operate running systems",
+      "question": "Which command changes the niceness of a currently running process with PID 4321 to -5?",
+      "options": [
+        "nice -n -5 4321",
+        "renice -n -5 -p 4321",
+        "kill -5 4321",
+        "ps -o ni=-5 -p 4321"
+      ],
+      "answer": 1,
+      "explanation": "nice starts a new command with a given priority; renice adjusts the priority of an already running PID."
+    },
+    {
+      "id": 15,
+      "domain": "Configure local storage",
+      "question": "What is the recommended identifier to use in /etc/fstab so a filesystem continues mounting reliably even if device names change?",
+      "options": [
+        "Device path (/dev/sdb1)",
+        "UUID (from blkid or lsblk -f)",
+        "Partition number only",
+        "Major/minor device number"
+      ],
+      "answer": 1,
+      "explanation": "Mounting by UUID (or filesystem LABEL) avoids boot failures if kernel device naming order changes."
+    },
+    {
+      "id": 16,
+      "domain": "Configure local storage",
+      "question": "Which command creates a logical volume named 'lv_data' with exactly 50 physical extents in volume group 'vg_app'?",
+      "options": [
+        "lvcreate -L 50 -n lv_data vg_app",
+        "lvcreate -l 50 -n lv_data vg_app",
+        "lvcreate -e 50 -n lv_data vg_app",
+        "vgcreate -l 50 lv_data vg_app"
+      ],
+      "answer": 1,
+      "explanation": "Lowercase -l specifies size in physical extents, while uppercase -L specifies size in bytes/MiB/GiB."
+    },
+    {
+      "id": 17,
+      "domain": "Configure local storage",
+      "question": "After adding a new GPT partition /dev/sdb2 formatted with mkswap, which command activates it immediately?",
+      "options": [
+        "mount /dev/sdb2 swap",
+        "swapon /dev/sdb2",
+        "swapctl -a /dev/sdb2",
+        "mkfs.swap --enable /dev/sdb2"
+      ],
+      "answer": 1,
+      "explanation": "swapon activates a swap device immediately; adding its UUID to /etc/fstab ensures persistence on reboot."
+    },
+    {
+      "id": 18,
+      "domain": "Create and configure file systems",
+      "question": "Which command extends an LVM logical volume AND resizes its underlying XFS filesystem to use +500M in a single step?",
+      "options": [
+        "lvextend -r -L +500M /dev/vg_app/lv_data",
+        "lvextend -L +500M /dev/vg_app/lv_data && resize2fs /dev/vg_app/lv_data",
+        "xfs_growfs -L +500M /dev/vg_app/lv_data",
+        "lvresize --shrink -L +500M /dev/vg_app/lv_data"
+      ],
+      "answer": 0,
+      "explanation": "The -r (--resizefs) option automatically invokes the appropriate filesystem resize tool (xfs_growfs for XFS, resize2fs for ext4)."
+    },
+    {
+      "id": 19,
+      "domain": "Create and configure file systems",
+      "question": "Which command verifies /etc/fstab entries for syntax or mount errors without modifying mounted filesystems?",
+      "options": [
+        "findmnt --verify",
+        "fsck -n /etc/fstab",
+        "df -hT --check",
+        "blkid --verify"
+      ],
+      "answer": 0,
+      "explanation": "findmnt --verify parses /etc/fstab and catches typos, missing UUIDs, or invalid options before you reboot."
+    },
+    {
+      "id": 20,
+      "domain": "Create and configure file systems",
+      "question": "In an autofs indirect map file (/etc/auto.guests) referenced by '/guests /etc/auto.guests' in /etc/auto.master, which entry mounts server1:/exports/home/user1 when /guests/user1 is accessed?",
+      "options": [
+        "* -fstype=nfs,rw server1:/exports/home/&",
+        "/guests/* -rw server1:/exports/home/$USER",
+        "user1 -t nfs4 server1:/exports/home/*",
+        "* server1:/exports/home/user1"
+      ],
+      "answer": 0,
+      "explanation": "In autofs maps, '*' matches the requested key directory and '&' substitutes that matched key name into the remote export path."
+    },
+    {
+      "id": 21,
+      "domain": "Deploy, configure, and maintain systems",
+      "question": "Which command sets the system to boot into the multi-user (non-graphical) target by default?",
+      "options": [
+        "systemctl isolate multi-user.target",
+        "systemctl set-default multi-user.target",
+        "systemctl enable multi-user.target",
+        "grubby --set-default=multi-user"
+      ],
+      "answer": 1,
+      "explanation": "set-default configures the persistent default target; isolate only switches the current running session."
+    },
+    {
+      "id": 22,
+      "domain": "Deploy, configure, and maintain systems",
+      "question": "Which command verifies the NTP time synchronization sources configured for chronyd?",
+      "options": [
+        "chronyc sources -v",
+        "timedatectl --sources",
+        "ntpq -p",
+        "systemctl status chrony-sources"
+      ],
+      "answer": 0,
+      "explanation": "chronyc sources -v lists active time servers, stratum, reachability, and offset."
+    },
+    {
+      "id": 23,
+      "domain": "Deploy, configure, and maintain systems",
+      "question": "Which command appends the kernel parameter 'audit=1' to all installed kernels on RHEL?",
+      "options": [
+        "grubby --update-kernel=ALL --args='audit=1'",
+        "sysctl -w kernel.audit=1",
+        "dracut --add-arg audit=1",
+        "grub2-set-default audit=1"
+      ],
+      "answer": 0,
+      "explanation": "grubby --update-kernel=ALL --args='...' safely updates kernel command-line arguments across all boot entries."
+    },
+    {
+      "id": 24,
+      "domain": "Manage basic networking",
+      "question": "Which nmcli command sets the static hostname of the system persistently?",
+      "options": [
+        "nmcli general hostname server1.example.com",
+        "nmcli connection modify hostname server1.example.com",
+        "hostname server1.example.com",
+        "nmcli device set hostname server1.example.com"
+      ],
+      "answer": 0,
+      "explanation": "nmcli general hostname <fqdn> (or hostnamectl set-hostname <fqdn>) persists the hostname in /etc/hostname."
+    },
+    {
+      "id": 25,
+      "domain": "Manage basic networking",
+      "question": "Which firewall-cmd sequence permanently opens TCP port 8080 in the public zone and applies it immediately?",
+      "options": [
+        "firewall-cmd --zone=public --add-port=8080/tcp && firewall-cmd --reload",
+        "firewall-cmd --zone=public --permanent --add-port=8080/tcp && firewall-cmd --reload",
+        "firewall-cmd --permanent --add-service=8080/tcp",
+        "firewall-cmd --save --add-port=8080/tcp"
+      ],
+      "answer": 1,
+      "explanation": "Without --permanent, the rule disappears after a reboot or reload; --reload activates permanent rules immediately."
+    },
+    {
+      "id": 26,
+      "domain": "Manage users and groups",
+      "question": "Which command forces user 'alice' to expire her password after 90 days?",
+      "options": [
+        "chage -M 90 alice",
+        "chage -m 90 alice",
+        "passwd -n 90 alice",
+        "usermod -e 90 alice"
+      ],
+      "answer": 0,
+      "explanation": "chage -M 90 sets the maximum number of days before a password must be changed. -m is minimum days, and usermod -e sets account expiration date."
+    },
+    {
+      "id": 27,
+      "domain": "Manage users and groups",
+      "question": "Which command adds user 'bob' to the supplementary group 'wheel' without removing his existing supplementary groups?",
+      "options": [
+        "usermod -G wheel bob",
+        "usermod -aG wheel bob",
+        "usermod -g wheel bob",
+        "groupmod -a bob wheel"
+      ],
+      "answer": 1,
+      "explanation": "The -a (append) flag with -G preserves existing supplementary group memberships."
+    },
+    {
+      "id": 28,
+      "domain": "Manage security",
+      "question": "You want Apache (httpd) to serve files from a custom directory /webdata with proper SELinux persistence across relabels. Which command pair is correct?",
+      "options": [
+        "chcon -t httpd_sys_content_t /webdata",
+        "semanage fcontext -a -t httpd_sys_content_t '/webdata(/.*)?' && restorecon -Rv /webdata",
+        "setsebool -P httpd_enable_homedirs on && restorecon /webdata",
+        "semanage port -a -t http_port_t -p tcp /webdata"
+      ],
+      "answer": 1,
+      "explanation": "chcon changes are not guaranteed to survive a filesystem relabel; semanage fcontext updates the policy database and restorecon applies it."
+    },
+    {
+      "id": 29,
+      "domain": "Manage security",
+      "question": "Which command permanently enables the SELinux Boolean allowing httpd to make outbound network connections?",
+      "options": [
+        "setsebool httpd_can_network_connect on",
+        "setsebool -P httpd_can_network_connect on",
+        "semanage boolean --modify httpd_can_network_connect",
+        "restorecon -B httpd_can_network_connect"
+      ],
+      "answer": 1,
+      "explanation": "The -P flag makes the SELinux Boolean change persistent across reboots."
+    },
+    {
+      "id": 30,
+      "domain": "Manage security",
+      "question": "What is the effect of setting umask 027 for a user?",
+      "options": [
+        "New directories get 750 and new files get 640",
+        "New directories get 777 and new files get 666",
+        "New directories get 755 and new files get 644",
+        "New directories get 700 and new files get 600"
+      ],
+      "answer": 0,
+      "explanation": "umask subtracts permissions from 777 for directories (777 - 027 = 750) and 666 for regular files (666 - 027 = 640)."
+    }
+  ]
+}
